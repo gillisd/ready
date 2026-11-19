@@ -1,0 +1,30 @@
+diff --git a/demo/demofns.zsh b/demo/demofns.zsh
+index 663fda2..a2e344d 100644
+--- a/demo/demofns.zsh
++++ b/demo/demofns.zsh
+@@ -17,6 +17,8 @@ unready_shell() {
+     print -u2 "Removing alias ${(qqq)i}"
+     unalias $i
+   done
++
++  typeset -gx RI="--format=ansi"
+ }
+ 
+ reready() {
+@@ -31,4 +33,4 @@ reready() {
+     --no-document \
+     --no-update-sources \
+     --local pkg/ready*
+-}
+\ No newline at end of file
++}
+diff --git a/zsh/ready/functions/readyinit b/zsh/ready/functions/readyinit
+index c90eea0..b8160c2 100644
+--- a/zsh/ready/functions/readyinit
++++ b/zsh/ready/functions/readyinit
+@@ -76,3 +76,5 @@ for fn in $noncompletions; do
+     compdef _${possible_basename} $fn
+   fi
+ done
++
++unset RI
